@@ -614,9 +614,9 @@ cargo run -- --verbose --step
 
 ## Prerequisites
 
-- **nxusKit SDK** installed at `~/.nxuskit/sdk/current/` (see [top-level README](../README.md))
-- **Rust examples**: Rust 1.93+ with Cargo, plus `./scripts/setup-sdk-symlink.sh` (run once)
-- **Go examples**: Go 1.24+, plus `source ~/.nxuskit/sdk/current/scripts/setup-sdk.sh` (run once)
+- **nxusKit SDK** extracted to a directory you select with `NXUSKIT_SDK_DIR` (see [top-level README](../README.md))
+- **Rust examples**: Rust 1.94+ with Cargo for the v2.0.0 SDK, plus `./scripts/setup-sdk-symlink.sh` (run once)
+- **Go examples**: Go 1.24+, plus `source "$NXUSKIT_SDK_DIR/scripts/setup-sdk.sh" "$NXUSKIT_SDK_DIR"` from the repository root
 - **Python examples**: Python 3.11+
 - **Local LLM**: Ollama running on localhost:11434 (or set `OLLAMA_HOST`)
 
@@ -670,16 +670,15 @@ go test -v ./...
 
 ### Rust
 
-Rust examples depend on the nxusKit SDK installed at `~/.nxuskit/sdk/current/rust/`.
-Run the setup script once after cloning to generate the Cargo paths override:
+Rust examples use the Rust crate in the extracted SDK. Set `NXUSKIT_SDK_DIR`
+and run the setup script from the repository root:
 
 ```bash
 ./scripts/setup-sdk-symlink.sh
 ```
 
-This generates `.cargo/config.toml` (git-ignored) which tells Cargo to resolve the
-`nxuskit` crate from your installed SDK. Without this step, builds fail with a clear
-error message pointing to the setup script.
+This creates a local `sdk/nxuskit-rust` symlink (git-ignored) to the SDK crate.
+With `NXUSKIT_SDK_DIR` unset, the script uses `~/.nxuskit/sdk/current`.
 
 ```bash
 # Build from example directory

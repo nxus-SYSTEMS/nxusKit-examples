@@ -715,7 +715,7 @@
       "publication_status": "approved"
     },
     {
-      "approved_content_hash": "b68007e2f4975ba6173d51f09e3116f4fe2a58db3c1b5b6207bd2dec9fb31e5b",
+      "approved_content_hash": "c94532f038f399040878cc2db7f70f45aea1a078f0e7c5096ee74b53b97dd695",
       "approved_release": "v1.0.2-validated-examples-portfolio",
       "approved_source_ref": {
         "kind": "current_source",
@@ -723,10 +723,10 @@
         "public_safe": true,
         "ref": "conformance/examples_manifest.json"
       },
-      "approved_source_tree_sha256": "279203194515742d593a81665aaae8d2203c12be77f3d2cf00621cdb455bf006",
+      "approved_source_tree_sha256": "b324f32387bd5f39d544f8c4bbbae6a518ee2eb703e75f1af06436ea6eb43d65",
       "current_changes_public_ready": true,
-      "current_content_hash": "b68007e2f4975ba6173d51f09e3116f4fe2a58db3c1b5b6207bd2dec9fb31e5b",
-      "current_source_tree_sha256": "279203194515742d593a81665aaae8d2203c12be77f3d2cf00621cdb455bf006",
+      "current_content_hash": "c94532f038f399040878cc2db7f70f45aea1a078f0e7c5096ee74b53b97dd695",
+      "current_source_tree_sha256": "b324f32387bd5f39d544f8c4bbbae6a518ee2eb703e75f1af06436ea6eb43d65",
       "example_id": "clips-basics",
       "notes": "Approved public example variant selected for public export.",
       "public_channels": [

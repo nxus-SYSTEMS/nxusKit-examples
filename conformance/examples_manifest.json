@@ -711,7 +711,7 @@
     {
       "blurb": "Wire a production-grade expert system into your application using CLIPS rules and the nxusKit SDK, with full control over facts, inference, and conclusions. The CLIPS provider accepts structured JSON facts as input and returns derived conclusions after running the rule engine, keeping your business logic declarative and auditable. Examples span animal classification, medical triage, inventory management, task scheduling, and multi-stage pipelines, implemented in Go and Rust with shared wire types. Available on the Community edition.",
       "category": "integrations",
-      "content_hash": "b68007e2f4975ba6173d51f09e3116f4fe2a58db3c1b5b6207bd2dec9fb31e5b",
+      "content_hash": "c94532f038f399040878cc2db7f70f45aea1a078f0e7c5096ee74b53b97dd695",
       "description": "CLIPS rule engine basics via nxusKit SDK",
       "difficulty": "intermediate",
       "implementations": {
@@ -728,7 +728,7 @@
       "real_world_application": "Business rules engine, compliance checking",
       "required": true,
       "scenario": "Load rules, assert facts, and run the CLIPS inference engine",
-      "source_tree_sha256": "279203194515742d593a81665aaae8d2203c12be77f3d2cf00621cdb455bf006",
+      "source_tree_sha256": "b324f32387bd5f39d544f8c4bbbae6a518ee2eb703e75f1af06436ea6eb43d65",
       "tagline": "Bring deterministic rule-based logic to your applications by driving the CLIPS inference engine directly through the nxusKit SDK.",
       "tech_tags": [
         "CLIPS"

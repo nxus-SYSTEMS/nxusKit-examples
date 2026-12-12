@@ -20,17 +20,18 @@ software.
 
 ## Quick Start
 
-```bash
-# 1. Install the SDK (see https://docs.nxus.systems/nxuskit/getting-started/installation/)
-# 2. Set up this project
-source ~/.nxuskit/sdk/current/scripts/setup-sdk.sh   # Go, env vars, library paths
-./scripts/setup-sdk-symlink.sh                        # Rust Cargo paths override
+Download the [nxusKit SDK v2.0.0 bundle](https://github.com/nxus-SYSTEMS/nxusKit/releases/tag/sdk-v2.0.0)
+for your platform and extract it anywhere. On macOS or Linux, run this example
+from the Examples repository root with Bash 4 or later and `jq` installed:
 
-# 3. Run an example
-cargo run --manifest-path examples/patterns/basic-chat/rust/Cargo.toml    # Rust
-go run -tags nxuskit ./examples/patterns/basic-chat/go                    # Go
-python examples/patterns/basic-chat/python/main.py                        # Python
+```bash
+export NXUSKIT_SDK_DIR="/absolute/path/to/the/extracted/sdk"
+bash examples/integrations/clips-basics/bash/main.sh
 ```
+
+The bundled CLI classifies animals with local CLIPS rules. This example runs
+without a license, API key, or network connection. See [Building](#building)
+for the language-specific setup.
 
 ## Examples
 
@@ -170,8 +171,10 @@ python examples/patterns/basic-chat/python/main.py                        # Pyth
 | Badge | Meaning |
 |-------|---------|
 | **Community** | Runs with the free OSS SDK |
-| **Pro** | Requires a Pro license ([activation guide](https://github.com/nxus-SYSTEMS/nxusKit)) |
+| **Pro** | Requires a compatible Pro SDK and entitlement for the feature used ([activation guide](https://docs.nxus.systems/nxuskit/concepts/licensing/)) |
 
+Edition labels describe the requirements for each example's default path.
+Solver (Z3) is the supported Pro capability in the published v2.0.0 SDK.
 See `conformance/example-tiers.json` for the full tier map.
 
 ## Project Structure
@@ -188,17 +191,20 @@ scripts/            Build and test helpers
 
 ## Building
 
-All examples require the nxusKit SDK. Run these once after cloning:
+Run the Examples setup from the repository root after setting
+`NXUSKIT_SDK_DIR` as shown in [Quick Start](#quick-start):
 
 ```bash
-# Set up Go workspace, env vars, and native library paths
-source ~/.nxuskit/sdk/current/scripts/setup-sdk.sh
+# Export native library and language paths for this shell
+source scripts/setup-sdk.sh "$NXUSKIT_SDK_DIR"
 
-# Set up Rust Cargo paths override (generates .cargo/config.toml)
+# Attach the SDK crate at the path used by the Rust examples
 ./scripts/setup-sdk-symlink.sh
 ```
 
-The first script creates Go workspace files and exports environment variables. The second generates a `.cargo/config.toml` that tells Cargo where to find the installed Rust SDK (the generated file is `.gitignore`d — each developer runs this once).
+The Rust helper also supports the conventional `~/.nxuskit/sdk/current`
+installation if `NXUSKIT_SDK_DIR` is unset. If a previous setup generated a
+`.cargo/config.toml` paths override, remove the old `paths` entry before switching SDKs.
 
 ### Rust
 ```bash
@@ -207,6 +213,8 @@ cargo run --manifest-path examples/<category>/<name>/rust/Cargo.toml
 
 ### Go
 ```bash
+# Create the repository-local Go workspace from the bundled SDK
+source "$NXUSKIT_SDK_DIR/scripts/setup-sdk.sh" "$NXUSKIT_SDK_DIR"
 go run -tags nxuskit ./examples/<category>/<name>/go/cmd
 ```
 

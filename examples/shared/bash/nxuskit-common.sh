@@ -17,7 +17,7 @@ VERBOSE=0
 STEP=0
 SCENARIO=""
 SCRIPT_DIR=""
-NXUSKIT_CLI="${NXUSKIT_CLI:-nxuskit-cli}"
+NXUSKIT_CLI="${NXUSKIT_CLI:-${NXUSKIT_SDK_DIR:+${NXUSKIT_SDK_DIR}/bin/}nxuskit-cli}"
 _COMMON_TMPDIR=""
 
 # --- Core functions ---
@@ -53,7 +53,7 @@ check_prereqs() {
 
     # nxuskit-cli
     if ! command -v "$NXUSKIT_CLI" &>/dev/null; then
-        die "nxuskit-cli not found on PATH. Install from ~/.nxuskit/sdk/current/bin/" 2
+        die "nxuskit-cli not found: $NXUSKIT_CLI. Set NXUSKIT_SDK_DIR to the extracted SDK, put nxuskit-cli on PATH, or set NXUSKIT_CLI explicitly." 2
     fi
 
     # jq

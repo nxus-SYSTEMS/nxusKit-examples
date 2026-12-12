@@ -56,7 +56,7 @@ cd rust && cargo build
 cd go && make build
 ```
 
-Cross-language parity: the **animal classification** demos use the same `ClipsInput`-shaped JSON (`facts` → `template` / `values`) in Go (`main.go` example 1 dog; example 2 Frog/Penguin/Spider batch) and Rust (`animal_classification.rs` via `ClipsInputWire`).
+The Go and Rust animal classification demos load the same CLIPS rules through the SDK’s session API. They assert facts in native CLIPS syntax, where symbols such as `warm` are unquoted. To run the Rust animal classification demo, use `cargo run --bin animal_classification`.
 
 ## Run
 
