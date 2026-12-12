@@ -48,7 +48,7 @@ STAGED_ATTESTATION_COMMAND = (
     '"${{ steps.publish-export.outputs.export_tree_sha256 }}"'
 )
 PUBLISH_RSYNC_COMMANDS = (
-    "rsync -a --delete \\",
+    "rsync -a --delete --checksum \\",
     "--exclude='.git' \\",
     '"$PUBLISH_EXPORT/" /tmp/nxusKit-examples-public/',
 )
@@ -449,11 +449,13 @@ def run_self_test() -> dict[str, object]:
             raise RuntimeError(
                 f"missing immutable-export command was accepted: {command}"
             )
+    if not validate_private_workflow(safe.replace(" --checksum", "", 1)):
+        raise RuntimeError("rsync without checksum comparison was accepted")
     for old, new in (
         ("$VALIDATION_EXPORT", "$PUBLISH_EXPORT"),
         (
-            "rsync -a --delete \\\n          --exclude='.git' \\\n          \"$PUBLISH_EXPORT/\"",
-            "rsync -a --delete \\\n          --exclude='.git' \\\n          \"$VALIDATION_EXPORT/\"",
+            "rsync -a --delete --checksum \\\n          --exclude='.git' \\\n          \"$PUBLISH_EXPORT/\"",
+            "rsync -a --delete --checksum \\\n          --exclude='.git' \\\n          \"$VALIDATION_EXPORT/\"",
         ),
     ):
         if not validate_private_workflow(safe.replace(old, new, 1)):

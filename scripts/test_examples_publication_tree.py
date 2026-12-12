@@ -1287,7 +1287,7 @@ class WorkflowContractTests(unittest.TestCase):
         'REMOTE_URL="https://x-access-token:${PUBLIC_REPO_TOKEN}@${PUBLIC_REPO_URL}"',
         'git clone --depth=1 "$REMOTE_URL" /tmp/nxusKit-examples-public',
         "cd /tmp/nxusKit-examples-public",
-        "rsync -a --delete \\",
+        "rsync -a --delete --checksum \\",
         "--exclude='.git' \\",
         '"$PUBLISH_EXPORT/" /tmp/nxusKit-examples-public/',
         "git add --all --force",

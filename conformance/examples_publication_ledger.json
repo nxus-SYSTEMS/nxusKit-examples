@@ -723,10 +723,10 @@
         "public_safe": true,
         "ref": "conformance/examples_manifest.json"
       },
-      "approved_source_tree_sha256": "b324f32387bd5f39d544f8c4bbbae6a518ee2eb703e75f1af06436ea6eb43d65",
+      "approved_source_tree_sha256": "bfd0af113fec7ec23971e89b5cc06b60f9b6251c5109fb70dabad8e0243bc4e6",
       "current_changes_public_ready": true,
       "current_content_hash": "c94532f038f399040878cc2db7f70f45aea1a078f0e7c5096ee74b53b97dd695",
-      "current_source_tree_sha256": "b324f32387bd5f39d544f8c4bbbae6a518ee2eb703e75f1af06436ea6eb43d65",
+      "current_source_tree_sha256": "bfd0af113fec7ec23971e89b5cc06b60f9b6251c5109fb70dabad8e0243bc4e6",
       "example_id": "clips-basics",
       "notes": "Approved public example variant selected for public export.",
       "public_channels": [

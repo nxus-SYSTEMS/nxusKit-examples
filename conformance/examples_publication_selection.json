@@ -728,7 +728,7 @@
       "real_world_application": "Business rules engine, compliance checking",
       "required": true,
       "scenario": "Load rules, assert facts, and run the CLIPS inference engine",
-      "source_tree_sha256": "b324f32387bd5f39d544f8c4bbbae6a518ee2eb703e75f1af06436ea6eb43d65",
+      "source_tree_sha256": "bfd0af113fec7ec23971e89b5cc06b60f9b6251c5109fb70dabad8e0243bc4e6",
       "tagline": "Bring deterministic rule-based logic to your applications by driving the CLIPS inference engine directly through the nxusKit SDK.",
       "tech_tags": [
         "CLIPS"
@@ -2155,7 +2155,7 @@
       {
         "approved_content_hash": "c94532f038f399040878cc2db7f70f45aea1a078f0e7c5096ee74b53b97dd695",
         "approved_release": "v1.0.2-validated-examples-portfolio",
-        "approved_source_tree_sha256": "b324f32387bd5f39d544f8c4bbbae6a518ee2eb703e75f1af06436ea6eb43d65",
+        "approved_source_tree_sha256": "bfd0af113fec7ec23971e89b5cc06b60f9b6251c5109fb70dabad8e0243bc4e6",
         "example_id": "clips-basics",
         "public_channels": [
           "repo",
@@ -2178,7 +2178,7 @@
         "selected_source": {
           "content_hash": "c94532f038f399040878cc2db7f70f45aea1a078f0e7c5096ee74b53b97dd695",
           "kind": "current_source",
-          "source_tree_sha256": "b324f32387bd5f39d544f8c4bbbae6a518ee2eb703e75f1af06436ea6eb43d65"
+          "source_tree_sha256": "bfd0af113fec7ec23971e89b5cc06b60f9b6251c5109fb70dabad8e0243bc4e6"
         }
       },
       {
