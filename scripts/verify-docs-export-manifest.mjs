@@ -104,7 +104,9 @@ function gitTrackedMarkdown() {
     cwd: repoRoot,
     encoding: 'utf8',
   });
-  return new Set(output.split('\n').filter(Boolean).map(normalizeRepoPath));
+  // Inventory example documentation only. Private repository notes are not
+  // export candidates; explicit manifest entries still undergo strict validation.
+  return new Set(output.split('\n').filter((source) => source.startsWith('examples/')).map(normalizeRepoPath));
 }
 
 function normalizeRepoPath(value) {
