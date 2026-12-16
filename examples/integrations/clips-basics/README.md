@@ -18,6 +18,8 @@ Load rules, assert facts, and run the CLIPS inference engine
 
 ## Prerequisites
 
+Public `main` is the SDK v2.0.0 path. The dated v1.0.5 Examples release tag remains a historical snapshot for its matching SDK.
+
 - **SDK:** Use an installed SDK tree (`NXUSKIT_SDK_DIR`, `NXUSKIT_LIB_PATH` as needed); `test-examples.sh` resolves Go/Rust/Python deps from that tree only — see [README.md](../../../README.md), `scripts/setup-sdk.sh`, and `scripts/test-examples.sh`.
 - **Languages in this example:** go, rust (paths under this directory; Python may live under a sibling `python/` or shared reference per **Language Implementations**).
 - **CLIPS:** Use an SDK build with CLIPS support (native `libnxuskit`); rule files and JSON contracts are referenced from this repo’s `conformance/` docs.
@@ -52,7 +54,7 @@ Attach an **installed SDK** (`NXUSKIT_SDK_DIR`). See the repository [README.md](
 
 ```bash
 # From `/examples/integrations/clips-basics`:
-cd rust && cargo build
+cd rust && cargo build --locked
 cd go && make build
 ```
 
@@ -63,7 +65,7 @@ The Go and Rust animal classification demos load the same CLIPS rules through th
 ### Rust
 ```bash
 cd rust
-cargo run
+cargo run --locked --bin animal_classification
 ```
 
 ### Go

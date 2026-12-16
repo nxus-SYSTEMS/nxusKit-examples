@@ -8,7 +8,7 @@ Demonstrates ZEN JSON Decision Model (JDM) evaluation through three scenarios: a
 
 ## Edition
 
-**Pro** — requires a Pro (or trial) entitlement for ZEN evaluation APIs.
+**Optional legacy ZEN path.** Solver (Z3) is the supported Pro capability in the published SDK v2.0.0. These ZEN examples require a compatible legacy SDK exposing ZEN evaluation APIs and an entitlement granting that exact feature. A Pro purchase or trial alone does not establish ZEN availability. This is not a supported v2.0.0 Pro getting-started path. See [SDK Editions](../../../README.md#sdk-editions).
 
 ## What this demonstrates
 

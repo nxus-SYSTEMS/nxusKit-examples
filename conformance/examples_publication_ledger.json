@@ -723,10 +723,10 @@
         "public_safe": true,
         "ref": "conformance/examples_manifest.json"
       },
-      "approved_source_tree_sha256": "bfd0af113fec7ec23971e89b5cc06b60f9b6251c5109fb70dabad8e0243bc4e6",
+      "approved_source_tree_sha256": "edd5e04c610345d1733f787e4854879e658476577db8ee19cabc921c8da454a3",
       "current_changes_public_ready": true,
       "current_content_hash": "c94532f038f399040878cc2db7f70f45aea1a078f0e7c5096ee74b53b97dd695",
-      "current_source_tree_sha256": "bfd0af113fec7ec23971e89b5cc06b60f9b6251c5109fb70dabad8e0243bc4e6",
+      "current_source_tree_sha256": "edd5e04c610345d1733f787e4854879e658476577db8ee19cabc921c8da454a3",
       "example_id": "clips-basics",
       "notes": "Approved public example variant selected for public export.",
       "public_channels": [
@@ -791,10 +791,10 @@
         "public_safe": true,
         "ref": "conformance/examples_manifest.json"
       },
-      "approved_source_tree_sha256": "12129fc6ea5a5af02ee266e378d5728973f0501ddf0131512133a51f6a29c667",
+      "approved_source_tree_sha256": "f7e89a0d3fc3ab8c96f76a489b073fff4cdf83f06e359169cedbd3c63ee7ba0f",
       "current_changes_public_ready": true,
       "current_content_hash": "9f0c519aeb1583358b84a0d4cbf35fd453e99d10f716bf3f5b2ed3279e510542",
-      "current_source_tree_sha256": "12129fc6ea5a5af02ee266e378d5728973f0501ddf0131512133a51f6a29c667",
+      "current_source_tree_sha256": "f7e89a0d3fc3ab8c96f76a489b073fff4cdf83f06e359169cedbd3c63ee7ba0f",
       "example_id": "common-sense-guardrails",
       "notes": "Approved public example variant selected for public export.",
       "public_channels": [
@@ -961,10 +961,10 @@
         "public_safe": true,
         "ref": "conformance/examples_manifest.json"
       },
-      "approved_source_tree_sha256": "a8caec4dd1c4ac34ec964c0830b6422c001486e367e16fd0e08f1f8c4a2c2da0",
+      "approved_source_tree_sha256": "cd71dacbaef04836e72a98561627eac3612d5635fc8fa07f2e6175960571290f",
       "current_changes_public_ready": true,
       "current_content_hash": "40c7122b9c2d5c703a6891438dd4d52cda1b5b1ca3e6b5ff7b882e16c6ed240c",
-      "current_source_tree_sha256": "a8caec4dd1c4ac34ec964c0830b6422c001486e367e16fd0e08f1f8c4a2c2da0",
+      "current_source_tree_sha256": "cd71dacbaef04836e72a98561627eac3612d5635fc8fa07f2e6175960571290f",
       "example_id": "zen-decisions",
       "notes": "Approved public example variant selected for public export.",
       "public_channels": [

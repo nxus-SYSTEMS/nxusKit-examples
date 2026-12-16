@@ -8,16 +8,18 @@
 
 **Community** - runs the selected guardrail workflow with CLIPS available in CE: raw answer, structured facts, guardrail findings, deterministic repair packet, corrected answer, and reevaluation.
 
-**Edition note:** Runs in Community Edition with CLIPS and selected BN risk scoring. Pro adds Solver/Z3 and ZEN guardrails for repair feedback when selected.
+**Edition note:** Runs in Community Edition with CLIPS and selected BN risk scoring. Solver (Z3) is the supported Pro capability in the published SDK v2.0.0. The optional ZEN route requires a compatible legacy runtime and an exact ZEN feature entitlement; it is not a supported v2.0.0 Pro path. A purchase or trial alone does not establish ZEN availability. See [SDK Editions](https://github.com/nxus-SYSTEMS/nxusKit-examples#sdk-editions).
 
 ## Pro Enhancement Path
+
+The engine list below includes optional legacy routes. For the supported v2.0.0 Community runtime demonstration, select `--guardrails clips` explicitly. To exercise supported v2.0.0 Pro feasibility checks, select `solver` only with a compatible installed SDK and Solver entitlement. ZEN commands below are legacy compatibility examples, not v2.0.0 support claims. Fixture findings demonstrate output shape only; they do not verify any runtime or entitlement.
 
 Guardrails are selected with `--guardrails`. The default selection is `auto`, which includes CLIPS, the scenario's Pro mechanism when that mechanism is available, and BN risk scoring for scenarios where uncertainty is meaningful. `--stage ce|pro|all` remains as a compatibility alias for existing smoke commands.
 
 - `clips`: Community rule checks over typed facts. Best for explicit scenario rules and explainable findings.
 - `bn`: Community Bayesian Network inference over noisy or partial evidence. Used only for `coupon-stack` and `cold-chain`.
 - `solver` / `z3`: Pro constraint feasibility. Used for object-presence and dimensional feasibility scenarios.
-- `zen`: Pro decision-table and policy admissibility. Used for promotion policy and cold-chain handling scenarios.
+- `zen`: Optional legacy Pro decision-table and policy admissibility for promotion policy and cold-chain handling scenarios, requiring a compatible ZEN runtime and feature entitlement.
 
 Mock Pro and BN findings are fixture-backed and do not require entitlement. Mock output is explicitly labeled with `mechanism_source: "fixture"` and `runtime_executed: false`. In live mode, explicit Pro guardrail selection requires Pro entitlement and calls `nxuskit-cli solver solve` or `nxuskit-cli zen eval`; explicit BN selection calls `nxuskit-cli bn infer`. In `--guardrails auto`, unavailable Pro guardrails downgrade with a warning and the Community CLIPS/BN paths remain runnable. Set `NXUSKIT_COMMON_SENSE_FIXTURE_LLM=1` for deterministic smoke runs that keep LLM answers/facts fixture-backed while still invoking local CLIPS, BN, and Pro guardrail runtimes.
 
@@ -87,7 +89,7 @@ Cloud providers, local runtimes, Solver/Z3, and ZEN remain visibly unavailable
 until their safe prerequisite applies. Credential names—not values—control
 cloud visibility; the app neither reads nor displays credentials. Local
 runtimes are not started or downloaded, and Pro requires a validated released
-v1.0.5 feature grant rather than token presence. See the frontend README for
+feature grant rather than token presence. The frontend's v1.0.5 compatibility checks do not attest v2.0.0 Pro support. See the frontend README for
 the exact availability, script-mode, and local-container reproduction rules.
 
 Machine-readable parity checks:
@@ -123,7 +125,7 @@ inspection or contact. Re-enabling strict coupon Live requires an independently
 accepted released-v2 Python provider-parity result plus exact Examples
 compatibility proof; a `2.0.0` version string alone never enables it.
 
-For local guardrail runtime smoke without model variability, export `NXUSKIT_COMMON_SENSE_FIXTURE_LLM=1` and run `--mode live` for a scenario that supports Live. The runners use checked-in LLM answers and fact fixtures, then execute CLIPS and the selected BN, Solver/Z3, or ZEN guardrail through the installed CLI. For `coupon-stack` on v1.0.5, use contained `--mode auto`; Live remains unavailable. This is useful for validating local runtime and Pro entitlement wiring; it is not a live LLM quality test.
+For local guardrail runtime smoke without model variability, export `NXUSKIT_COMMON_SENSE_FIXTURE_LLM=1` and run `--mode live` for a scenario that supports Live. For example, use `--scenario cold-chain --guardrails clips` with the installed v2.0.0 CLI. The model answers and extracted facts are fixtures; the selected local CLIPS engine executes. Optional Solver requires its entitlement; optional legacy ZEN additionally requires a compatible runtime. For contained `coupon-stack`, use `--mode auto`; Live remains unavailable until the separate compatibility gate is met. Fixture LLM data does not establish live model quality or structured-output enforcement.
 
 ## Guardrail Selection
 
